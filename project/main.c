@@ -280,6 +280,10 @@ int main(void)
     sys_cpurpc_init();
     sys_heap_info();
     sys_cfg_load();
+#if TXW_DIRECT_P2P
+    extern void p2p_configure_sta(void);
+    p2p_configure_sta();
+#endif
     sys_event_init(32);
     sys_atcmd_init();
 

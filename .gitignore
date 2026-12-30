@@ -33,3 +33,8 @@
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Per-device Wi-Fi credentials and P2P pairing material
+/project/app/p2p_local.h
+*.p2p-key
+/tools/p2p/viewer

@@ -23,6 +23,25 @@
 #include "netif/ethernetif.h"
 #include "syscfg.h"
 
+#if TXW_DIRECT_P2P
+#include "app/p2p_local.h"
+
+// Apply the provisioned station settings after loading saved AP defaults.
+void p2p_configure_sta(void)
+{
+    sys_cfgs.wifi_mode = WIFI_MODE_STA;
+    sys_cfgs.dhcpd_en = 0;
+    sys_cfgs.dhcpc_en = 1;
+    sys_cfgs.key_mgmt = WPA_KEY_MGMT_PSK;
+    os_memset(sys_cfgs.bssid, 0, sizeof(sys_cfgs.bssid));
+    os_memset(sys_cfgs.ssid, 0, sizeof(sys_cfgs.ssid));
+    os_memset(sys_cfgs.passwd, 0, sizeof(sys_cfgs.passwd));
+    os_strcpy((char *)sys_cfgs.ssid, P2P_SSID);
+    os_strcpy((char *)sys_cfgs.passwd, P2P_PASSWORD);
+    wpa_passphrase(sys_cfgs.ssid, (char *)sys_cfgs.passwd, sys_cfgs.psk);
+}
+#endif
+
 #define SYSCFG_WIFI_MODE(mode) ((mode) == WIFI_MODE_STA ? "sta" : ((mode) == WIFI_MODE_AP ? "ap" : "apsta"))
 
 struct sys_config sys_cfgs = {
@@ -188,7 +207,7 @@ void syscfg_dump()
     _os_printf("  mac:"MACSTR", dhcpc_en:%d, dhcpd_en:%d\r\n", MAC2STR(sys_cfgs.mac), sys_cfgs.dhcpc_en, sys_cfgs.dhcpd_en);
     _os_printf("  wifi:\r\n");
     _os_printf("     mode:%s, bw%d, channel:%d(%d)\r\n", SYSCFG_WIFI_MODE(sys_cfgs.wifi_mode), sys_cfgs.bss_bw, sys_cfgs.channel, sys_status.channel);
-    _os_printf("     ssid:%s, passwd:%s, keymgmt:0x%x\r\n", sys_cfgs.ssid, sys_cfgs.passwd, sys_cfgs.key_mgmt);
+    _os_printf("     ssid:%s, keymgmt:0x%x\r\n", sys_cfgs.ssid, sys_cfgs.key_mgmt);
     _os_printf("     bss_maxidle:%d, beacon_int:%d, dtim_period:%d\r\n", sys_cfgs.bss_max_idle, sys_cfgs.beacon_int, sys_cfgs.dtim_period);
     _os_printf("  network:\r\n");
     _os_printf("     ipaddr:"IPSTR", netmask:"IPSTR", gw:"IPSTR"\n", IP2STR_N(sys_cfgs.ipaddr), IP2STR_N(sys_cfgs.netmask), IP2STR_N(sys_cfgs.gw_ip));

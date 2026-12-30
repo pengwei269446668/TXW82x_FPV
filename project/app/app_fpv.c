@@ -296,6 +296,10 @@ __init static void fpv_app_init(void)
     isp_tunning_init(1920, 1080);
 #endif
     user_protocol();
+#if TXW_DIRECT_P2P
+    extern void p2p_camera_start(void);
+    p2p_camera_start();
+#endif
 }
 
 __weak void user_hardware_config()
