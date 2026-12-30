@@ -26,6 +26,8 @@
 #if TXW_DIRECT_P2P
 #include "app/p2p_local.h"
 
+static uint8 p2p_sta_active;
+
 // Apply the provisioned station settings after loading saved AP defaults.
 void p2p_configure_sta(void)
 {
@@ -184,6 +186,12 @@ void syscfg_flush(int32 reset)
 
 int32 syscfg_save(void)
 {
+#if TXW_DIRECT_P2P
+    // The runtime STA overlay contains the provisioned credentials. Keep the
+    // saved system configuration intact so the original firmware can use it.
+    if (p2p_sta_active)
+        return RET_ERR;
+#endif
     return syscfg_write("syscfg", &sys_cfgs, sizeof(sys_cfgs));
 }
 

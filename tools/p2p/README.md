@@ -34,7 +34,7 @@ python3 server.py server.p2p-key
 
 1. 使用 Windows 玄铁 CDK 打开 `project/txw82xApp.cdkproj`，保持 `CUSTOMER_ID=3`。
 2. 在 `project/project_config.h` 的 720P 分支将 `TXW_DIRECT_P2P` 设为 `1`，使用 `FLASH` 配置构建并烧录。
-3. 串口确认设备已接入 Wi-Fi 且 DHCP 获取 IP。设备每秒向会合服务登记，等待观看端。固件会将设备切到 STA 模式。关闭该宏并重新烧录即可回到原有模式。
+3. 串口确认设备已接入 Wi-Fi 且 DHCP 获取 IP。设备每秒向会合服务登记，等待观看端。固件会在运行时将设备切到 STA 模式。此时系统配置（`syscfg`）暂停写入，原有热点设置仍保存在 Flash。关闭该宏并重新烧录，保留配置区即可恢复原有模式。
 4. 如需单独确认编码正常，让电脑和摄像头连接同一路由器，用 VLC 拉取 `rtsp://摄像头IP:554/h264?1`。
 
 ## 4. 在不同网络观看
