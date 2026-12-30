@@ -10198,6 +10198,12 @@ Board: txw82x
       </File>
     </VirtualDirectory>
     <VirtualDirectory Name="app">
+      <File Name="app/p2p_camera.c">
+        <FileOption/>
+      </File>
+      <File Name="app/p2p_link.c">
+        <FileOption/>
+      </File>
       <File Name="app/app_fpv.c">
         <FileOption/>
       </File>
